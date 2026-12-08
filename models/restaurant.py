@@ -1,21 +1,30 @@
 class Restaurante:
     restaurantes = []
     def __init__(self, nome, categoria):
-        self.nome = nome
-        self.categoria = categoria
-        self.ativo = False
+        self._nome = nome.title()
+        self._categoria = categoria.upper()
+        self._ativo = False
         Restaurante.restaurantes.append(self)
     def __str__(self):
-        return f"{self.nome} - {self.categoria} - {'Ativo' if self.ativo else 'Inativo'}"
+        return f"{self._nome} - {self._categoria}"
 
-    def listar_restaurantes():
+    @classmethod
+    def listar_restaurantes(cls):
         i = 0
-        for restaurante in Restaurante.restaurantes:
+        print(f"{'Nome'.ljust(28)} | {'Categoria'.ljust(25)} | {'Status'.ljust(25)}")
+        for restaurante in cls.restaurantes:
             i += 1
-            print(f"{i}. {restaurante.__str__()}")
+            print(f"{i}. {restaurante._nome.ljust(25)} | {restaurante._categoria.ljust(25)} | {restaurante.ativo.ljust(25)}")
+            
+    @property
+    def ativo(self):
+        return 'Ativo' if self._ativo else 'Inativo'
+    
+    def alternar_estado(self):
+        self._ativo = not self._ativo
 
-restaurante_praca = Restaurante('Restaurante da Praça', 'Comida Caseira')
-
-restaurante_pizza = Restaurante('Pizzaria do Bairro', 'Italiana')
+restaurante_praca = Restaurante('restaurante da Praça', 'Comida Caseira')
+restaurante_praca.alternar_estado()
+restaurante_pizza = Restaurante('pizzaria do Bairro', 'Italiana')
 
 Restaurante.listar_restaurantes()
