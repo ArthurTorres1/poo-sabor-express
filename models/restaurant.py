@@ -26,14 +26,17 @@ class Restaurante:
     @property
     def media_avaliacoes(self):
         if len(self._avaliacao) == 0:
-            return 0
+            return '-'
         soma = sum(avaliacao._nota for avaliacao in self._avaliacao)
-        return round(soma / len(self._avaliacao), 1)
+        media = round(soma / len(self._avaliacao), 1)
+        return media
     
     def alternar_estado(self):
         self._ativo = not self._ativo
     
     def receber_avaliacao(self, nota, cliente):
-        avaliacao = Avaliacao(nota, cliente)
-        self._avaliacao.append(avaliacao)
-    
+        if 0 < nota < 5:
+            avaliacao = Avaliacao(nota, cliente)
+            self._avaliacao.append(avaliacao)
+        else:
+            print('Nota inválida. A nota deve ser entre 1 e 5.')
