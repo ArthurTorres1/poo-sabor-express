@@ -1,12 +1,17 @@
+from models.cardapio.bebida import Bebida
+from models.cardapio.prato import Prato
 from models.restaurant import Restaurante
 
 restaurante_praca = Restaurante('praça', 'Comida Caseira')
-restaurante_praca.receber_avaliacao(5, 'João')
-restaurante_praca.receber_avaliacao(4, 'Maria')
-restaurante_praca.receber_avaliacao(3, 'Pedro')
+
+
+macarrao = Prato('Macarrão', 25.00, 'Macarrão ao molho de tomate com queijo ralado')
+bebida_coca = Bebida('Coca-Cola', 5.00, 'Refrigerante de cola')
 
 def main():
-    Restaurante.listar_restaurantes()    
+    print(macarrao)
+    print(bebida_coca)
+     
 if __name__ == "__main__":
     main()
 
