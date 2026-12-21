@@ -7,3 +7,6 @@ class Prato(ItemCardapio):
 
     def __str__(self):
         return f"{self._nome}"
+
+    def aplicar_desconto(self):
+        self._preco -= (self._preco * 0.05)  # Aplica um desconto no preço do prato

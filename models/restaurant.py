@@ -1,4 +1,5 @@
 from models.avaliacao import Avaliacao
+from models.cardapio.item_cardapio import ItemCardapio
 
 class Restaurante:
 
@@ -17,6 +18,7 @@ class Restaurante:
         self._categoria = categoria.upper()
         self._ativo = False
         self._avaliacao = []
+        self._cardapio = []
         Restaurante.restaurantes.append(self)
 
     def __str__(self):
@@ -63,3 +65,34 @@ class Restaurante:
             self._avaliacao.append(avaliacao)
         else:
             print('Nota inválida. A nota deve ser entre 1 e 5.')
+
+    # def adicionar_bebida_cardapio(self, bebida):
+    #     self._cardapio.append(bebida)
+
+    # def adicionar_prato_cardapio(self, prato):
+    #     self._cardapio.append(prato)
+
+    def adicionar_no_cardapio(self, item):
+        """
+        Adiciona um item ao cardápio do restaurante.
+        O item deve ser uma instância de ItemCardapio (prato ou bebida).
+        """
+        if isinstance(item, ItemCardapio):
+            self._cardapio.append(item)
+        else:
+            print('Item inválido para o cardápio.')
+
+    @property
+    def exibir_cardapio(self):
+        """
+        Exibe o cardápio do restaurante, incluindo pratos e bebidas.
+        A função percorre a lista de itens do cardápio e imprime suas informações formatadas.
+        """
+        print(f"Cardápio do Restaurante {self._nome}:")
+        for i,item in enumerate(self._cardapio, start=1):
+            if hasattr(item, '_descricao'):
+                print(f"Pratos")
+                print(f"{i}. {item._nome}: R${item._preco:.2f} Descrição: {item._descricao}")
+            else:
+                print(f"Bebidas")
+                print(f"{i}. {item._nome}: R${item._preco:.2f} Tamanho: {item._tamanho}")
